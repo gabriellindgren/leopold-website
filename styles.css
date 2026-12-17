@@ -1,0 +1,142 @@
+/* Leopold Budget: the app's own pinks, rounded type and cards. Light and dark follow the device, like the app. */
+:root {
+  color-scheme: light dark;
+  --bg: #fdf7fa;
+  --header: #fee8f4;
+  --surface: #fff;
+  --border: #f0e1ea;
+  --ink: #1f1326;
+  --muted: #6b5968;
+  --title: #86234f;
+  --link: #ab436c;
+  --card-from: #93405f;
+  --card-to: #ad3a68;
+  --rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #120a14;
+    --header: #3a1424;
+    --surface: #1c1422;
+    --border: #382a40;
+    --ink: #f5f0f2;
+    --muted: #b5a8b0;
+    --title: #fee8f4;
+    --link: #de7aa3;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(100% - 40px, 1080px); margin-inline: auto; }
+.skip-link { position: absolute; z-index: 2; left: 16px; top: -80px; padding: 10px 14px; border-radius: 12px; background: var(--card-to); color: #fff; }
+.skip-link:focus { top: 12px; }
+
+h1, h2, h3, dt { font-family: var(--rounded); color: var(--title); text-wrap: balance; }
+h1, h2 { margin: 0; line-height: 1.1; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 650; }
+p { margin: 0 0 14px; text-wrap: pretty; }
+.lead { font-size: clamp(1.125rem, 2vw, 1.3rem); line-height: 1.5; }
+
+/* Header: the same pink surface as the top of Cash flow */
+.site-header { background: var(--header); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--title); font: 650 1.1rem var(--rounded); text-decoration: none; white-space: nowrap; }
+.site-nav { display: flex; gap: 4px; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; color: var(--title); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Hero: the phones hang below the pink, as the app's cards do */
+.hero { background: linear-gradient(var(--header), var(--header)) top / 100% calc(100% - 120px) no-repeat; position: relative; }
+.hero::after { content: ""; position: absolute; z-index: 0; inset: auto 0 80px; height: 80px; background: var(--header); border-radius: 0 0 40px 40px; }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding-top: clamp(24px, 4vw, 48px); }
+.hero-copy { padding-bottom: 160px; }
+.hero .lead { margin: 22px 0 28px; max-width: 30em; }
+.availability { margin: 0; }
+.availability strong { display: block; color: var(--title); font: 650 1.2rem var(--rounded); }
+.hero-phones { display: grid; grid-template-columns: 1fr 1fr; max-width: 520px; justify-self: end; width: 100%; }
+.phone img { width: 100%; filter: drop-shadow(0 18px 28px rgb(107 20 57 / 0.18)); }
+.hero-phones .phone { grid-row: 1; }
+.hero-phones .front { grid-column: 1; z-index: 1; margin-right: -14px; }
+.hero-phones .back { grid-column: 2; margin: 72px 0 0 -14px; }
+
+/* Features */
+.features { padding-block: clamp(64px, 9vw, 120px) clamp(32px, 5vw, 64px); }
+.features .wrap { display: grid; gap: clamp(72px, 9vw, 128px); }
+.feature { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 7vw, 96px); align-items: center; }
+.feature .phone { width: min(100%, 290px); justify-self: center; }
+.feature:nth-child(even) { grid-template-columns: 1.15fr 1fr; }
+.feature:nth-child(even) .phone { order: 2; }
+.feature h2 { margin-bottom: 16px; }
+.feature p { max-width: 34em; }
+.feature ul { margin: 20px 0 0; padding: 0; list-style: none; max-width: 34em; }
+.feature li { padding: 12px 0; border-top: 1px solid var(--border); }
+.note { margin-top: 12px; font-size: 0.9375rem; color: var(--muted); }
+
+/* Smaller features */
+.more { padding-block: clamp(40px, 6vw, 80px); }
+.more dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; margin: 36px 0 0; }
+.more dt { font-size: 1.2rem; font-weight: 650; margin-bottom: 4px; }
+.more dd { margin: 0; color: var(--muted); }
+
+/* Privacy: the app's Left to spend card */
+.private-card { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: center; padding: clamp(28px, 5vw, 60px); border-radius: 32px; background: linear-gradient(135deg, var(--card-from), var(--card-to)); color: #fff; }
+.private-card h2 { color: #fff; margin-bottom: 18px; }
+.private-card p { max-width: 36em; }
+.private-card p:last-child { margin: 22px 0 0; }
+.private-card a { color: #fff; font-weight: 600; }
+.private-card a:focus-visible { outline-color: #fff; }
+
+.closing { padding-block: clamp(56px, 8vw, 104px); text-align: center; }
+.closing img { width: 220px; margin: 0 auto 12px; }
+.closing h2 { margin-bottom: 12px; }
+.closing p { margin-bottom: 4px; }
+
+/* Privacy policy and contact */
+.page { max-width: 720px; padding-block: clamp(32px, 6vw, 72px) clamp(56px, 8vw, 104px); }
+.page h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); }
+.page h2 { font-size: 1.45rem; margin: 44px 0 10px; }
+.page ul { margin: 0 0 14px; padding-left: 1.2em; }
+.page li { margin-bottom: 8px; }
+.page a { overflow-wrap: anywhere; }
+.updated { margin: 12px 0 28px; color: var(--muted); }
+.summary { padding: 24px 26px 14px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); }
+.summary h2 { margin-top: 0; }
+.contact-top { display: grid; grid-template-columns: 1fr 220px; gap: 24px; align-items: center; }
+.contact .lead { margin: 16px 0 20px; }
+.email { font: 650 1.2rem var(--rounded); }
+.questions h3 { margin: 24px 0 4px; font-size: 1.125rem; font-weight: 650; }
+
+.site-footer { border-top: 1px solid var(--border); padding-block: 24px 40px; font-size: 0.9375rem; color: var(--muted); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+.site-footer p { margin: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer a { color: inherit; }
+.legal { flex-basis: 100%; padding-top: 12px; font-size: 0.8125rem; line-height: 1.5; }
+
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .hero-copy { padding-bottom: 0; }
+  .hero-phones { justify-self: center; max-width: 440px; }
+  .feature, .feature:nth-child(even) { grid-template-columns: 1fr; }
+  .feature:nth-child(even) .phone { order: 0; }
+  .feature .phone { width: min(72%, 270px); }
+  .more dl { grid-template-columns: 1fr 1fr; }
+  .private-card { grid-template-columns: 1fr; }
+  .private-card img { width: 190px; margin-inline: auto; order: -1; }
+}
+@media (max-width: 560px) {
+  .more dl { grid-template-columns: 1fr; gap: 24px; }
+  .contact-top { grid-template-columns: 1fr; }
+  .contact-top img { width: 170px; order: -1; }
+  .site-nav a { padding-inline: 8px; }
+  .site-nav a[href$="#features"] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
